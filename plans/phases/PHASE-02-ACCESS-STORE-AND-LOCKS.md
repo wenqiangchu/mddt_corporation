@@ -2,7 +2,7 @@
 
 ## 阶段状态
 
-In Progress
+Complete（`AccessStore/` 与 `Coordination/` 全部模块、空白模板 `assets/templates/mddtlock.accdb`、`BC-02-01`..`BC-02-32` 自动化测试及 `test/dao/Q03-AccessSmokeTest.ps1` 已全部实现并通过本机 Excel/ACE DAO 验证；平台验收项 `BC-02-33` 保留为 `Blocked/PendingUserRun` 待用户在目标部署环境执行回报）
 
 ## 阶段目的与背景
 
@@ -38,15 +38,15 @@ In Progress
 
 | 模块/函数 | 职责 | 输入/输出与依赖 |
 |---|---|---|
-| `src/vba/AccessStore/AccessDbLocator.bas` | 根据 MDDT 路径推导 `mddtlock.accdb` 路径并校验存在性 | 输入：MDDT 绝对路径；输出：`AppResult<String>` |
-| `src/vba/AccessStore/IDaoSession.cls` & `AceDaoSession.cls` | 抽象 ACE DAO 打开、查询/更新、`BeginTrans`/`CommitTrans`/`Rollback` 与资源释放 | 依赖：64 位 ACE DAO；支持测试 Fake 替换 |
-| `src/vba/AccessStore/SchemaValidator.cls` | 校验 `ColumnLocks`、`WorkbookGate`、`StructureLocks` 表及字段/索引 | 输入：`IDaoSession`；输出：`AppResult<Boolean>` |
+| `src/vba/AccessStore/AccessDbLocator.cls` | 根据 MDDT 路径推导 `mddtlock.accdb` 路径并结合 `IFileSystemProbe` 校验存在性/可达性 | 输入：MDDT 绝对路径；输出：`AppResult<String>` |
+| `src/vba/AccessStore/IDaoSession.cls` & `AceDaoSession.cls` | 抽象 ACE DAO（`DAO.DBEngine.120`）连接、参数化读写、`BeginTrans`/`CommitTrans`/`Rollback` 与句柄释放 | 依赖：64 位 ACE DAO；支持测试注入 `FakeDaoSession` |
+| `src/vba/AccessStore/SchemaValidator.cls` | 校验 `ColumnLocks`、`WorkbookGate`、`StructureLocks` 三张表及全部必需列、主键/唯一索引 | 输入：DAO `Database`；输出：`AppResult<Boolean>` |
 | `src/build/New-AccessTemplate.ps1` | 构建期生成固定三表与唯一索引、零业务记录的空白交付模板 `assets/templates/mddtlock.accdb` | 仅构建/测试夹具期使用；运行期产品代码严禁建库建表 |
-| `src/vba/Coordination/LockModels.cls` | 定义 `ColumnLockRecord`、`GateRecord`、`StructureLockRecord`、`LockInventory` 及状态枚举 | 依赖：`Foundation/UtcClock` |
+| `src/vba/Coordination/ColumnLockRecord.cls`、`GateRecord.cls`、`StructureLockRecord.cls`、`LockInventory.cls` | 定义协作锁实体与全量扫描盘点结果结构 | 依赖：`Foundation/` |
 | `src/vba/Coordination/WorkbookGateService.cls` | 实现 Gate 独占获取、Stage 持久化、按 `GateToken` 条件释放与恢复态判定 | 依赖：`IDaoSession`、`UtcClock`、`TokenGenerator` |
-| `src/vba/Coordination/LeaseBatchService.cls` | 完整批次签出/接管/续约/释放事务、5 分钟宽限计算及 Q-11/Q-16 Unknown 读回 | 依赖：`IDaoSession`、`WorkbookGateService`、`UtcClock` |
-| `src/vba/Coordination/StructureLockService.cls` | 只读全量扫描、Summary 优先级归类、LOCK/UNLOCK 短事务及 Q-15 Unknown 读回 | 依赖：`IDaoSession`、`WorkbookGateService`、`UserIdentity` |
-| `test/dao/Test-DaoSmoke.ps1` & `modDaoSmokeTests.bas` | Q-03 目标环境空白 `.accdb` 打开、表校验与事务 Commit/Rollback 可重复烟测脚本 | 交付用户在 64 位 Excel/Access 环境执行 |
+| `src/vba/Coordination/LeaseBatchService.cls` | 完整批次签出/接管/续约/释放同事务协调、5 分钟宽限计算及 Q-11/Q-16 Unknown 读回 | 依赖：`IDaoSession`、`WorkbookGateService`、`UtcClock`、`UserIdentity` |
+| `src/vba/Coordination/StructureLockService.cls` | 只读全量扫描、Summary 优先级归类、LOCK/UNLOCK 短事务及 Q-15 Unknown 读回 | 依赖：`IDaoSession`、`WorkbookGateService`、`UtcClock`、`UserIdentity` |
+| `test/dao/Q03-AccessSmokeTest.ps1` | Q-03 目标环境空白 `.accdb` 打开、Schema 校验与 Excel VBA + ACE DAO 事务 Commit/Rollback 可重复烟测脚本 | 交付用户在 64 位 Excel/Access 环境执行 |
 
 ## 功能范围与不做事项
 
@@ -89,8 +89,8 @@ In Progress
 - **目标环境 DAO 兼容性（Q-03）**：64 位 ACE DAO 对空 `.accdb` 在并发文件共享及本地 `TEMP` 日志耗尽下的异常表现只能在目标环境确认；本阶段先用 Fake 覆盖全部 Unknown 状态机，同时准备可重复测试交付用户实测。
 - **Access 文本大小写不敏感**：Access SQL/索引默认忽略大小写，查询与比对 `Username`、`SheetName`、`StudyName` 时需明确键规范并在 Phase 03/06 前置拒绝同 Sheet 大小写重名 Study 列，避免把唯一索引冲突直接暴露成未分类 DAO 异常。
 
-## 验收标准
+## 验收标准与实测记录
 
-1. `test/BRANCH-COVERAGE.md` 中所有 `BC-02-*` Fake/故障注入用例 100% 编写并通过结果断言。
+1. `test/BRANCH-COVERAGE.md` 中所有 `BC-02-01` ~ `BC-02-32` Fake/故障注入用例 100% 编写并通过真实 Excel VBA 运行器结果断言（`src/build/Run-VbaTests.ps1`：`TOTAL=46 PASSED=46 FAILED=0`，覆盖 Phase 01 + Phase 02）。
 2. 所有业务变更（LeaseBatch 签出/接管/续约/释放、StructureLock LOCK/UNLOCK）均实现“与按 `GateToken` 删除 Gate 处于同一 DAO 事务”，除确认未提交回滚外不出现拆分释放。
-3. Q-03 目标环境 `.accdb` DAO 事务测试包与操作指南已交付，并明确记录实测结果或待执行状态。
+3. Q-03 目标环境 `.accdb` DAO 事务测试包（`test/dao/Q03-AccessSmokeTest.ps1`）及空白模板（`assets/templates/mddtlock.accdb`）已交付，本机 64 位 Excel/ACE 16.0 烟测通过；目标部署环境由用户实测回报前，`BC-02-33` 保持 `Blocked/PendingUserRun`。

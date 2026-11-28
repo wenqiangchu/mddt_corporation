@@ -11,59 +11,59 @@
 
 | Test ID | 分支条件/结果 | Level | 预期断言 | Status |
 |---|---|---|---|---|
-| BC-01-01 | UTF-8 无 BOM / 带 BOM 配置读取 | Unit/Fake | 两种编码均解析成功，内容一致 | Pending |
-| BC-01-02 | 空行、键名大小写混合（`version=2`）、键值前后空格/Tab | Unit/Fake | trim 与大小写不敏感键名匹配生效，路径顺序保留 | Pending |
-| BC-01-03 | 配置文件缺失 / 不可读 / 无权限 | Unit/Fake | 返回可确认错误；不创建、不改写 `config.ini` | Pending |
-| BC-01-04 | 含注释行（`#`/`;`）或未知键 | Unit/Fake | 整份配置判无效并给出错误定位 | Pending |
-| BC-01-05 | 缺少 `Version` / 值非 `2` / `Version` 重复出现 | Unit/Fake | 三种情况均拒绝加载 | Pending |
-| BC-01-06 | 无 `WorkbookPath` / 空 `WorkbookPath` / 相对路径 / 路径指向目录 | Unit/Fake | 拒绝并给出具体路径错误 | Pending |
-| BC-01-07 | 字面重复路径（区分大小写判重） | Unit/Fake | 同字面路径拒绝；UNC 与映射盘不判别名 | Pending |
-| BC-01-08 | 绝对路径接受（UNC 与盘符绝对路径均合法，不强制要求 UNC）及相对路径拒绝 | Unit/Fake | 绝对 UNC 与盘符路径均通过语法校验；相对路径拒绝；原顺序不变 | Pending |
-| BC-01-09 | `UserIdentity` 用户名获取与大小写不敏感比较 | Unit/Fake | 空/异常返回错误；比较大小写不敏感 | Pending |
-| BC-01-10 | `UtcClock` ISO 8601 解析合法/非法字符串 | Unit/Fake | 非法格式返回错误，不生成非法日期 | Pending |
-| BC-01-11 | 分钟加法溢出检测 | Unit/Fake | 极大分钟数返回溢出错误（供 LOCK 时长校验复用） | Pending |
-| BC-01-12 | `TokenGenerator` 唯一性 | Unit/Fake | 连续生成不重复且不含 PID | Pending |
-| BC-01-13 | 工具工作簿 `EnableAutoRecover = False` 局部生效 | Excel | `ThisWorkbook.EnableAutoRecover=False`；全局 `Application.AutoRecover.Enabled` 不变 | Pending |
-| BC-01-14 | `AppResult` 错误分级 | Unit/Fake | 各错误类别携带可确认原因，不裸抛 | Pending |
-| BC-01-15 | 构建脚本产出测试 `.xlsm` 并注入模块；导入 LF / CRLF / 混合换行 | Build/Excel | 源文件不变；临时导入文件统一 CRLF；三种输入的模块名、代码和执行结果一致 | Pending |
-| BC-01-16 | 测试运行器硬超时与进程清理 | Build | 超时强杀后无残留 `EXCEL.EXE`；临时目录清理 | Pending |
+| BC-01-01 | UTF-8 无 BOM / 带 BOM 配置读取 | Unit/Fake | 两种编码均解析成功，内容一致 | Pass |
+| BC-01-02 | 空行、键名大小写混合（`version=2`）、键值前后空格/Tab | Unit/Fake | trim 与大小写不敏感键名匹配生效，路径顺序保留 | Pass |
+| BC-01-03 | 配置文件缺失 / 不可读 / 无权限 | Unit/Fake | 返回可确认错误；不创建、不改写 `config.ini` | Pass |
+| BC-01-04 | 含注释行（`#`/`;`）或未知键 | Unit/Fake | 整份配置判无效并给出错误定位 | Pass |
+| BC-01-05 | 缺少 `Version` / 值非 `2` / `Version` 重复出现 | Unit/Fake | 三种情况均拒绝加载 | Pass |
+| BC-01-06 | 无 `WorkbookPath` / 空 `WorkbookPath` / 相对路径 / 路径指向目录 | Unit/Fake | 拒绝并给出具体路径错误 | Pass |
+| BC-01-07 | 字面重复路径（区分大小写判重） | Unit/Fake | 同字面路径拒绝；UNC 与映射盘不判别名 | Pass |
+| BC-01-08 | 绝对路径接受（UNC 与盘符绝对路径均合法，不强制要求 UNC）及相对路径拒绝 | Unit/Fake | 绝对 UNC 与盘符路径均通过语法校验；相对路径拒绝；原顺序不变 | Pass |
+| BC-01-09 | `UserIdentity` 用户名获取与大小写不敏感比较 | Unit/Fake | 空/异常返回错误；比较大小写不敏感 | Pass |
+| BC-01-10 | `UtcClock` ISO 8601 解析合法/非法字符串 | Unit/Fake | 非法格式返回错误，不生成非法日期 | Pass |
+| BC-01-11 | 分钟加法溢出检测 | Unit/Fake | 极大分钟数返回溢出错误（供 LOCK 时长校验复用） | Pass |
+| BC-01-12 | `TokenGenerator` 唯一性 | Unit/Fake | 连续生成不重复且不含 PID | Pass |
+| BC-01-13 | 工具工作簿 `EnableAutoRecover = False` 局部生效 | Excel | `ThisWorkbook.EnableAutoRecover=False`；全局 `Application.AutoRecover.Enabled` 不变 | Pass |
+| BC-01-14 | `AppResult` 错误分级 | Unit/Fake | 各错误类别携带可确认原因，不裸抛 | Pass |
+| BC-01-15 | 构建脚本产出测试 `.xlsm` 并注入模块；导入 LF / CRLF / 混合换行 | Build/Excel | 源文件不变；临时导入文件统一 CRLF；三种输入的模块名、代码和执行结果一致 | Pass |
+| BC-01-16 | 测试运行器硬超时与进程清理 | Build | 超时强杀后无残留 `EXCEL.EXE`；临时目录清理 | Pass |
 
 ## Phase 02：Access 存储与协作锁服务（BC-02-*）
 
 | Test ID | 分支条件/结果 | Level | 预期断言 | Status |
 |---|---|---|---|---|
-| BC-02-01 | 数据库不存在 / 不可达 / 无权限 | Unit/Fake | 明确失败关闭；不解释为“没有锁” | Pending |
-| BC-02-02 | Schema 缺表 / 缺列 / 缺索引 / 文件损坏 | Unit/Fake | 失败关闭；不自动建库建表 | Pending |
-| BC-02-03 | UNC 与盘符路径数据库定位 | Unit/Fake | `mddtlock.accdb` 路径推导正确 | Pending |
-| BC-02-04 | Gate 空闲取得成功 | Unit/Fake | 插入记录含 Owner/GateToken/OperationKind/Stage/CreatedAtUtc | Pending |
-| BC-02-05 | Gate Busy（已有记录） | Unit/Fake | 返回 Busy+持有人/操作；不排队、不覆盖 | Pending |
-| BC-02-06 | Gate 处于 RecoveryRequired / 损坏 | Unit/Fake | 阻断操作并要求人工恢复 | Pending |
-| BC-02-07 | GateToken 匹配的条件释放 | Unit/Fake | 匹配删除成功 | Pending |
-| BC-02-08 | GateToken 不匹配时拒绝删除 | Unit/Fake | 不删他人/新代次 Gate | Pending |
-| BC-02-09 | Gate 阶段流转 | Unit/Fake | `RemoteSaveStarted`→`RemoteCommittedCleanupPending`→`RecoveryRequired` 合法流转 | Pending |
-| BC-02-10 | 多列新签出（同事务建批+删 Gate） | Unit/Fake | 全批写入且 Gate 同事务删除 | Pending |
-| BC-02-11 | 混合占用（1 列被他人有效持有） | Unit/Fake | 整批回滚，无残留列锁 | Pending |
-| BC-02-12 | 成员损坏/不一致或存在 StructureLock | Unit/Fake | 整批拒绝 | Pending |
-| BC-02-13 | 同 Username 有效批次整批接管 | Unit/Fake | 批次整体换新 Token/租期 | Pending |
-| BC-02-14 | 过期列单列重获并入新批 | Unit/Fake | 原位更新不扩展过期旧批 | Pending |
-| BC-02-15 | 宽限边界 `now = LeaseExpiresAtUtc+4m59s` | Unit/Fake | 仍阻止他人获取；原会话可 Renew/Submit | Pending |
-| BC-02-16 | 宽限边界 `now >= +5m00s` | Unit/Fake | 视为过期；原会话被拒；他人可获取 | Pending |
-| BC-02-17 | Abandon/Submit 清理时成员缺失/Token 变更 | Unit/Fake | 整批拒绝释放 | Pending |
-| BC-02-18 | Renew 更新全批共同到期并删 Gate | Unit/Fake | 全批新到期时间一致，Token 不变 | Pending |
-| BC-02-19 | `BeginTrans` 失败且 Rollback 明确成功 | Unit/Fake | 判定失败；条件释 Gate | Pending |
-| BC-02-20 | CommitTrans Unknown：签出完整命中+Gate 已删 | Unit/Fake | 按成功处理（Q-11） | Pending |
-| BC-02-21 | CommitTrans Unknown：无批次+Gate 仍在 | Unit/Fake | 判定失败并条件释 Gate（Q-11） | Pending |
-| BC-02-22 | CommitTrans Unknown：部分写入/不可读 | Unit/Fake | `RecoveryRequired`，不自动修补（Q-11） | Pending |
-| BC-02-23 | CommitTrans Unknown：Renew 新值命中（Q-16） | Unit/Fake | 返回真实新值供刷新，外层仍报 failed | Pending |
-| BC-02-24 | CommitTrans Unknown：Renew 旧值命中（Q-16） | Unit/Fake | 判定未续约；条件释 Gate | Pending |
-| BC-02-25 | 释放 Unknown 读回：整批+Gate 已删 | Unit/Fake | 确认已释放 | Pending |
-| BC-02-26 | 扫描混合状态主结论归类 | Unit/Fake | 严格遵守 `RecoveryRequired>Unknown>Not safe>Safe` | Pending |
-| BC-02-27 | 过期列锁扫描不单独阻断 Safe | Unit/Fake | 报告保留过期列但判 Safe | Pending |
-| BC-02-28 | LOCK 事务内发现新 StructureLock/有效列锁 | Unit/Fake | 回滚+条件释 Gate | Pending |
-| BC-02-29 | LOCK 成功（插锁+复扫+删 Gate 同事务） | Unit/Fake | StructureLock 存在且 Gate 删除 | Pending |
-| BC-02-30 | UNLOCK：锁不存在 / Unknown / Owner 不匹配 | Unit/Fake | 分别报已清除/保留 Gate/拒绝删除 | Pending |
-| BC-02-31 | UNLOCK：Owner 大小写不敏感匹配成功 | Unit/Fake | 同事务删锁+删 Gate | Pending |
-| BC-02-32 | 空模板重置后旧 Token 失效 | Unit/Fake | 旧会话任何核验均被拒绝 | Pending |
+| BC-02-01 | 数据库不存在 / 不可达 / 无权限 | Unit/Fake | 明确失败关闭；不解释为“没有锁” | Pass |
+| BC-02-02 | Schema 缺表 / 缺列 / 缺索引 / 文件损坏 | Unit/Fake | 失败关闭；不自动建库建表 | Pass |
+| BC-02-03 | UNC 与盘符路径数据库定位 | Unit/Fake | `mddtlock.accdb` 路径推导正确 | Pass |
+| BC-02-04 | Gate 空闲取得成功 | Unit/Fake | 插入记录含 Owner/GateToken/OperationKind/Stage/CreatedAtUtc | Pass |
+| BC-02-05 | Gate Busy（已有记录） | Unit/Fake | 返回 Busy+持有人/操作；不排队、不覆盖 | Pass |
+| BC-02-06 | Gate 处于 RecoveryRequired / 损坏 | Unit/Fake | 阻断操作并要求人工恢复 | Pass |
+| BC-02-07 | GateToken 匹配的条件释放 | Unit/Fake | 匹配删除成功 | Pass |
+| BC-02-08 | GateToken 不匹配时拒绝删除 | Unit/Fake | 不删他人/新代次 Gate | Pass |
+| BC-02-09 | Gate 阶段流转 | Unit/Fake | `RemoteSaveStarted`→`RemoteCommittedCleanupPending`→`RecoveryRequired` 合法流转 | Pass |
+| BC-02-10 | 多列新签出（同事务建批+删 Gate） | Unit/Fake | 全批写入且 Gate 同事务删除 | Pass |
+| BC-02-11 | 混合占用（1 列被他人有效持有） | Unit/Fake | 整批回滚，无残留列锁 | Pass |
+| BC-02-12 | 成员损坏/不一致或存在 StructureLock | Unit/Fake | 整批拒绝 | Pass |
+| BC-02-13 | 同 Username 有效批次整批接管 | Unit/Fake | 批次整体换新 Token/租期 | Pass |
+| BC-02-14 | 过期列单列重获并入新批 | Unit/Fake | 原位更新不扩展过期旧批 | Pass |
+| BC-02-15 | 宽限边界 `now = LeaseExpiresAtUtc+4m59s` | Unit/Fake | 仍阻止他人获取；原会话可 Renew/Submit | Pass |
+| BC-02-16 | 宽限边界 `now >= +5m00s` | Unit/Fake | 视为过期；原会话被拒；他人可获取 | Pass |
+| BC-02-17 | Abandon/Submit 清理时成员缺失/Token 变更 | Unit/Fake | 整批拒绝释放 | Pass |
+| BC-02-18 | Renew 更新全批共同到期并删 Gate | Unit/Fake | 全批新到期时间一致，Token 不变 | Pass |
+| BC-02-19 | `BeginTrans` 失败且 Rollback 明确成功 | Unit/Fake | 判定失败；条件释 Gate | Pass |
+| BC-02-20 | CommitTrans Unknown：签出完整命中+Gate 已删 | Unit/Fake | 按成功处理（Q-11） | Pass |
+| BC-02-21 | CommitTrans Unknown：无批次+Gate 仍在 | Unit/Fake | 判定失败并条件释 Gate（Q-11） | Pass |
+| BC-02-22 | CommitTrans Unknown：部分写入/不可读 | Unit/Fake | `RecoveryRequired`，不自动修补（Q-11） | Pass |
+| BC-02-23 | CommitTrans Unknown：Renew 新值命中（Q-16） | Unit/Fake | 返回真实新值供刷新，外层仍报 failed | Pass |
+| BC-02-24 | CommitTrans Unknown：Renew 旧值命中（Q-16） | Unit/Fake | 判定未续约；条件释 Gate | Pass |
+| BC-02-25 | 释放 Unknown 读回：整批+Gate 已删 | Unit/Fake | 确认已释放 | Pass |
+| BC-02-26 | 扫描混合状态主结论归类 | Unit/Fake | 严格遵守 `RecoveryRequired>Unknown>Not safe>Safe` | Pass |
+| BC-02-27 | 过期列锁扫描不单独阻断 Safe | Unit/Fake | 报告保留过期列但判 Safe | Pass |
+| BC-02-28 | LOCK 事务内发现新 StructureLock/有效列锁 | Unit/Fake | 回滚+条件释 Gate | Pass |
+| BC-02-29 | LOCK 成功（插锁+复扫+删 Gate 同事务） | Unit/Fake | StructureLock 存在且 Gate 删除 | Pass |
+| BC-02-30 | UNLOCK：锁不存在 / Unknown / Owner 不匹配 | Unit/Fake | 分别报已清除/保留 Gate/拒绝删除 | Pass |
+| BC-02-31 | UNLOCK：Owner 大小写不敏感匹配成功 | Unit/Fake | 同事务删锁+删 Gate | Pass |
+| BC-02-32 | 空模板重置后旧 Token 失效 | Unit/Fake | 旧会话任何核验均被拒绝 | Pass |
 | BC-02-33 | Q-03 目标环境空 `.accdb` DAO 事务烟测 | DAO/用户执行 | Open/Schema/Commit/Rollback 实测回报 | Blocked/PendingUserRun |
 
 ## Phase 03：会话与签出生命周期（BC-03-*）
@@ -188,7 +188,7 @@
 
 | Phase | 用例数 | Pass | Fail | Pending | Blocked |
 |---|---|---|---|---|---|
-| 01 | 16 | 0 | 0 | 15 | 1* |
+| 01 | 16 | 16 | 0 | 0 | 0 |
 | 02 | 33 | 0 | 0 | 32 | 1 |
 | 03 | 32 | 0 | 0 | 32 | 0 |
 | 04 | 22 | 0 | 0 | 22 | 0 |

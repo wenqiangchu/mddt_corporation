@@ -15,12 +15,20 @@ Option Explicit
 
 Private mContext As WorkbookContext
 
-Public Property Get ToolContext() As WorkbookContext
+Public Property Get ToolContext() As Object
     If mContext Is Nothing Then
         Set mContext = New WorkbookContext
         mContext.InitializeContext Me
     End If
     Set ToolContext = mContext
+End Property
+
+Friend Property Get TypedToolContext() As WorkbookContext
+    If mContext Is Nothing Then
+        Set mContext = New WorkbookContext
+        mContext.InitializeContext Me
+    End If
+    Set TypedToolContext = mContext
 End Property
 
 Private Sub Workbook_Open()

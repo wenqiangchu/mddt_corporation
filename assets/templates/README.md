@@ -1,3 +1,3 @@
 # 数据库模板
 
-此目录仅允许放置经审阅、没有业务记录的 Access schema 模板。不得放置真实 MDDT 对应的活动数据库。当前模板尚未生成。
+- `assets/templates/mddtlock.accdb` 已由 `src/build/New-AccessTemplate.ps1` 生成并包含固定三张空表与主键约束，不含任何业务记录。

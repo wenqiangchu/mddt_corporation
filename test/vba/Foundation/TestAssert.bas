@@ -7,6 +7,11 @@ Private mFailedCases As Long
 Private mCurrentCaseId As String
 Private mCurrentCaseFailed As Boolean
 Private mReportLines As Collection
+Private mTracePath As String
+
+Public Sub SetTracePath(ByVal path As String)
+    mTracePath = path
+End Sub
 
 Public Sub ResetSuite()
     mTotalCases = 0
@@ -23,6 +28,13 @@ Public Sub BeginCase(ByVal caseId As String, ByVal description As String)
     mCurrentCaseFailed = False
     mTotalCases = mTotalCases + 1
     mReportLines.Add "[CASE] " & caseId & " - " & description
+    If Len(mTracePath) > 0 Then
+        Dim fn As Integer
+        fn = FreeFile
+        Open mTracePath For Append As #fn
+        Print #fn, "BEGIN " & caseId
+        Close #fn
+    End If
 End Sub
 
 Public Sub EndCase()

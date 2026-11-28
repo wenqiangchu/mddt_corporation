@@ -86,6 +86,10 @@ try {
     $excel.EnableEvents = $false
     [ExcelWindowPid]::GetWindowThreadProcessId([IntPtr]$excel.Hwnd, [ref]$excelPid) | Out-Null
 
+    if ($excelPid -gt 0) {
+        $pidFile = $resolvedOutput + ".buildpid.tmp"
+    }
+
     $wb = $excel.Workbooks.Add()
 
     try {
@@ -169,6 +173,9 @@ try {
     $wb.SaveAs($resolvedOutput, 52)
     $wb.Close($false)
     $wb = $null
+    $excel.Quit()
+    [System.Runtime.InteropServices.Marshal]::ReleaseComObject($excel) | Out-Null
+    $excel = $null
 
     Write-Output "Built workbook: $resolvedOutput"
 } finally {
@@ -186,7 +193,11 @@ try {
     [GC]::Collect()
     [GC]::WaitForPendingFinalizers()
     if ($excelPid -gt 0) {
-        Start-Sleep -Milliseconds 300
+        for ($waitIdx = 0; $waitIdx -lt 20; $waitIdx++) {
+            $proc = Get-Process -Id $excelPid -ErrorAction SilentlyContinue
+            if ($null -eq $proc) { break }
+            Start-Sleep -Milliseconds 150
+        }
         $proc = Get-Process -Id $excelPid -ErrorAction SilentlyContinue
         if ($null -ne $proc) {
             Stop-Process -Id $excelPid -Force -ErrorAction SilentlyContinue
