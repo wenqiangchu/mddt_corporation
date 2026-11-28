@@ -9,20 +9,42 @@ Attribute VB_PredeclaredId = False
 Attribute VB_Exposed = False
 Option Explicit
 
-' 统一结果对象 (成功状态, 错误类别, 可确认原因, 附加负载)
+' Unified result carrier across configuration, DAO coordination, and workbook workflows.
+' ErrorCategory values: "", "ValidationError", "AccessDeniedOrMissing", "ConflictOrBusy", "UnknownOutcome", "RecoveryRequired"
 
 Public IsSuccess As Boolean
+Public ErrorCategory As String
 Public ErrorCode As String
 Public ErrorMessage As String
 Public Payload As Variant
 
-Public Sub Init(ByVal success As Boolean, Optional ByVal code As String = "", Optional ByVal msg As String = "", Optional ByVal data As Variant)
+Public Sub Init( _
+    ByVal success As Boolean, _
+    Optional ByVal code As String = "", _
+    Optional ByVal msg As String = "", _
+    Optional ByVal data As Variant, _
+    Optional ByVal category As String = "" _
+)
     IsSuccess = success
     ErrorCode = code
     ErrorMessage = msg
-    If IsObject(data) Then
-        Set Payload = data
+    If Not success And Len(category) = 0 Then
+        ErrorCategory = "ValidationError"
     Else
-        Payload = data
+        ErrorCategory = category
+    End If
+
+    If Not IsMissing(data) Then
+        If IsObject(data) Then
+            Set Payload = data
+        Else
+            Payload = data
+        End If
     End If
 End Sub
+
+Public Function CloneFailure() As AppResult
+    Dim copy As New AppResult
+    copy.Init False, ErrorCode, ErrorMessage, Payload, ErrorCategory
+    Set CloneFailure = copy
+End Function

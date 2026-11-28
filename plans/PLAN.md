@@ -62,7 +62,7 @@ Phase 00 未通过前不得开始产品代码。Phase 01 及之后的每个实�
 |---|---|---|---|---|
 | 00 | 需求基线与可实现性门槛 | 完成自包含用户流程、术语、按钮/分支图和已批准的 Access 专属恢复规则；闭环需求审阅意见并同步迁移映射；记录实际环境、测试交付策略及风险 | 需求、KnownReleased 状态、Gate/事务边界和架构约束明确；迁移映射与用户流程一致；后续测试/实现安排已明确；SMB 验收由用户在产品开发完成后执行。DAO 测试不作为本阶段现场执行门槛 | Complete |
 | 01 | 可复用基础与构建/测试骨架 | VBA 工程构建/导入导出验证；统一结果模型、配置/路径、身份/时间、上下文约束、外部边界测试替身 | Phase 00 退出；基础构建与核心基础模块通过单元测试/故障注入验证 | Complete |
-| 02 | Access 存储与协作锁服务 | 固定 schema 检查、DAO 存取与事务边界、WorkbookGate 持久状态、ColumnLock/LeaseBatch 原子服务、StructureLock 原子服务 | Phase 01；落实用户已批准的 Q-01/Q-15 等约束。Fake/故障注入覆盖事务和 Unknown；实现后交付 DAO 目标环境测试代码，由用户执行并记录结果 | Planned |
+| 02 | Access 存储与协作锁服务 | 固定 schema 检查、DAO 存取与事务边界、WorkbookGate 持久状态、ColumnLock/LeaseBatch 原子服务、StructureLock 原子服务 | Phase 01；落实用户已批准的 Q-01/Q-15 等约束。Fake/故障注入覆盖事务和 Unknown；实现后交付 DAO 目标环境测试代码，由用户执行并记录结果 | In Progress |
 | 03 | 工作簿会话与签出生命周期 | 目标 Picker、Start Editing、Base/Local 准备、按 Tool Workbook 管理 Session、Renew、Abandon、正常关闭 | Phase 01、02；整批签出/续约/释放及 5 分钟有效到期计算一致；同一 Sheet 的 Study 列名忽略大小写后重名时拒绝整批签出；失败时不覆盖原工作区或误操作他人锁 | Planned |
 | 04 | 变化分析与只读导出 | 结构/锚点/公式/值类型验证、支持组件比较、ChangeSet、View Changes 导出、导出失败保护 | Phase 01、03；ChangeSet 只包含已批准同步组件；导出不写 Remote/Access、不改变会话；覆盖无改动、保留占位符与实际清空、替换失败和临时文件清理 | Planned |
 | 05 | 三方合并与 Submit | Base/Local/Remote 三方比较、组件级合并、全批冲突选择/报告、Gate 保护下的 Remote Save、清理状态与人工恢复 | Phase 02、03、04；严格按 Q-01/Q-04/Q-11/Q-16；验收冲突报告的保留占位符；覆盖明确失败、Remote Save Unknown、Remote 已保存但清理待完成等状态。生产 Remote Save 继续等待 SMB 双客户端验收 | Planned |

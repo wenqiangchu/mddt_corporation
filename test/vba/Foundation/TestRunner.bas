@@ -1,16 +1,14 @@
 Attribute VB_Name = "TestRunner"
 Option Explicit
 
-' Simple Test Runner
-Public Sub RunAllTests()
-    Dim passed As Long
-    Dim failed As Long
-    
-    ' TODO: Add test calls
-    ' TestConfigReader
-    ' TestUtcClock
-    
-    Debug.Print "Tests Completed: " & (passed + failed)
-    Debug.Print "Passed: " & passed
-    Debug.Print "Failed: " & failed
-End Sub
+Public Function RunAllTests(Optional ByVal reportPath As String = vbNullString) As String
+    TestAssert.ResetSuite
+    Phase01Tests.RunPhase01Tests
+    RunAllTests = TestAssert.FinalizeAndWriteReport(reportPath)
+End Function
+
+Public Function RunPhase01Only(Optional ByVal reportPath As String = vbNullString) As String
+    TestAssert.ResetSuite
+    Phase01Tests.RunPhase01Tests
+    RunPhase01Only = TestAssert.FinalizeAndWriteReport(reportPath)
+End Function

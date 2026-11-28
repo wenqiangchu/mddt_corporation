@@ -13,11 +13,17 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = True
 Option Explicit
 
-' Workbook instance context
 Private mContext As WorkbookContext
 
+Public Property Get ToolContext() As WorkbookContext
+    If mContext Is Nothing Then
+        Set mContext = New WorkbookContext
+        mContext.InitializeContext Me
+    End If
+    Set ToolContext = mContext
+End Property
+
 Private Sub Workbook_Open()
-    ' Initialize context and disable AutoRecover for this workbook only
     Set mContext = New WorkbookContext
     mContext.InitializeContext Me
 End Sub

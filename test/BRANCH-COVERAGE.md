@@ -18,14 +18,14 @@
 | BC-01-05 | 缺少 `Version` / 值非 `2` / `Version` 重复出现 | Unit/Fake | 三种情况均拒绝加载 | Pending |
 | BC-01-06 | 无 `WorkbookPath` / 空 `WorkbookPath` / 相对路径 / 路径指向目录 | Unit/Fake | 拒绝并给出具体路径错误 | Pending |
 | BC-01-07 | 字面重复路径（区分大小写判重） | Unit/Fake | 同字面路径拒绝；UNC 与映射盘不判别名 | Pending |
-| BC-01-08 | UNC / 映射盘 / 受控本机路径分类 | Unit/Fake | 路径类别正确标记，顺序不变 | Pending |
+| BC-01-08 | 绝对路径接受（UNC 与盘符绝对路径均合法，不强制要求 UNC）及相对路径拒绝 | Unit/Fake | 绝对 UNC 与盘符路径均通过语法校验；相对路径拒绝；原顺序不变 | Pending |
 | BC-01-09 | `UserIdentity` 用户名获取与大小写不敏感比较 | Unit/Fake | 空/异常返回错误；比较大小写不敏感 | Pending |
 | BC-01-10 | `UtcClock` ISO 8601 解析合法/非法字符串 | Unit/Fake | 非法格式返回错误，不生成非法日期 | Pending |
 | BC-01-11 | 分钟加法溢出检测 | Unit/Fake | 极大分钟数返回溢出错误（供 LOCK 时长校验复用） | Pending |
 | BC-01-12 | `TokenGenerator` 唯一性 | Unit/Fake | 连续生成不重复且不含 PID | Pending |
 | BC-01-13 | 工具工作簿 `EnableAutoRecover = False` 局部生效 | Excel | `ThisWorkbook.EnableAutoRecover=False`；全局 `Application.AutoRecover.Enabled` 不变 | Pending |
 | BC-01-14 | `AppResult` 错误分级 | Unit/Fake | 各错误类别携带可确认原因，不裸抛 | Pending |
-| BC-01-15 | 构建脚本产出测试 `.xlsm` 并注入模块 | Build | 可重复构建；VBA 工程模块存在 | Pending |
+| BC-01-15 | 构建脚本产出测试 `.xlsm` 并注入模块；导入 LF / CRLF / 混合换行 | Build/Excel | 源文件不变；临时导入文件统一 CRLF；三种输入的模块名、代码和执行结果一致 | Pending |
 | BC-01-16 | 测试运行器硬超时与进程清理 | Build | 超时强杀后无残留 `EXCEL.EXE`；临时目录清理 | Pending |
 
 ## Phase 02：Access 存储与协作锁服务（BC-02-*）

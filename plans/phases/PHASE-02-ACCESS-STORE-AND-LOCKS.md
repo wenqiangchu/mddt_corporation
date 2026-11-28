@@ -2,7 +2,7 @@
 
 ## 阶段状态
 
-Planned
+In Progress
 
 ## 阶段目的与背景
 
@@ -41,6 +41,7 @@ Planned
 | `src/vba/AccessStore/AccessDbLocator.bas` | 根据 MDDT 路径推导 `mddtlock.accdb` 路径并校验存在性 | 输入：MDDT 绝对路径；输出：`AppResult<String>` |
 | `src/vba/AccessStore/IDaoSession.cls` & `AceDaoSession.cls` | 抽象 ACE DAO 打开、查询/更新、`BeginTrans`/`CommitTrans`/`Rollback` 与资源释放 | 依赖：64 位 ACE DAO；支持测试 Fake 替换 |
 | `src/vba/AccessStore/SchemaValidator.cls` | 校验 `ColumnLocks`、`WorkbookGate`、`StructureLocks` 表及字段/索引 | 输入：`IDaoSession`；输出：`AppResult<Boolean>` |
+| `src/build/New-AccessTemplate.ps1` | 构建期生成固定三表与唯一索引、零业务记录的空白交付模板 `assets/templates/mddtlock.accdb` | 仅构建/测试夹具期使用；运行期产品代码严禁建库建表 |
 | `src/vba/Coordination/LockModels.cls` | 定义 `ColumnLockRecord`、`GateRecord`、`StructureLockRecord`、`LockInventory` 及状态枚举 | 依赖：`Foundation/UtcClock` |
 | `src/vba/Coordination/WorkbookGateService.cls` | 实现 Gate 独占获取、Stage 持久化、按 `GateToken` 条件释放与恢复态判定 | 依赖：`IDaoSession`、`UtcClock`、`TokenGenerator` |
 | `src/vba/Coordination/LeaseBatchService.cls` | 完整批次签出/接管/续约/释放事务、5 分钟宽限计算及 Q-11/Q-16 Unknown 读回 | 依赖：`IDaoSession`、`WorkbookGateService`、`UtcClock` |

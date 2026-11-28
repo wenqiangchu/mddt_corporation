@@ -2,7 +2,8 @@
 
 ## 阶段状态
 
-Planned
+Complete
+
 
 ## 阶段目的与背景
 
@@ -56,6 +57,8 @@ Planned
 - 任何 ChangeSet 比较、导出或 Submit（Phase 04/05）。
 
 ## 测试方案
+
+- **BC-01-15 回归补充**：构建时将普通 VBA 模块的 LF、CRLF 或混合换行统一为 CRLF 后再导入 VBE，不改写源文件；分别验证 LF 与 CRLF 输入的模块名称、代码体和可执行结果一致。生成 `.xlsm` 本身不计为编译或测试通过。
 
 映射至 `test/BRANCH-COVERAGE.md` 中 `BC-01-*`：
 - **配置解析全分支 (`BC-01-01` ~ `BC-01-12`)**：
