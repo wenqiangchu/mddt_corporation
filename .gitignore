@@ -1,0 +1,37 @@
+# Excel/Access runtime and build outputs
+/build/*
+!/build/history/
+/build/history/*
+!/build/history/README.md
+*.xlsm
+*.xlam
+*.laccdb
+*.ldb
+~$*
+*.tmp
+*.log
+*.bak
+
+# Access databases: only the reviewed empty delivery template may be tracked.
+*.accdb
+!/assets/templates/mddtlock.accdb
+
+# Real workbook files are excluded; only explicitly approved sanitized fixtures may be tracked.
+*.xlsx
+*.xls
+!/test/fixtures/**
+
+# User/environment configuration and secrets
+.env
+.env.*
+!.env.example
+config.ini
+*.secret
+*.credentials
+
+# Local artifacts and tool caches
+/tmp/
+/temp/
+__pycache__/
+*.py[cod]
+node_modules/

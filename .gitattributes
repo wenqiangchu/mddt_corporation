@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bas text eol=crlf
+*.cls text eol=crlf
+*.frm text eol=crlf
+*.frx binary
+*.accdb binary
+*.xlsm binary
+*.xlam binary
